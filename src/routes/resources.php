@@ -28,7 +28,8 @@ Route::prefix('/dashboard')->group(function () {
 
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::post('/subscription-checkout/{plan}', [SubscriptionCheckoutController::class, 'store'])
-        ->name('subscription.checkout')->whereIn('plan', ['monthly', 'yearly']);
+        ->name('subscription.checkout')
+        ->whereIn('plan', ['monthly', 'yearly']);
 
     Route::view('/billing/success', 'billing.success')->name('billing.success');
     Route::view('/billing/cancel', 'billing.cancel')->name('billing.cancel');
