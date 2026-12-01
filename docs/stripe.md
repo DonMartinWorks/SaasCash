@@ -161,6 +161,8 @@ La nueva configuración del container de Stripe CLI se encuentra en el archivo `
 11. Copia y pega los identificadores de precios (`STRIPE_PRICE_AI_MONTHLY` y `STRIPE_PRICE_AI_YEARLY`) en tu archivo `.env (app laravel)` para que Laravel Cashier pueda utilizarlos al crear suscripciones.
 12. Verifica que los productos y precios estén correctamente configurados en el panel de Stripe antes de realizar pruebas de suscripción en tu aplicación.
 
+---
+
 _Para copiar el `STRIPE_WEBHOOK_SECRET`, puedes encontrarlo en el container **(click en el nombre del servicio)** de docker con una line similar a la siguiente:_
 
 **whsec_hash** es el valor que debes copiar y pegar en tu archivo `.env` para la variable `STRIPE_WEBHOOK_SECRET`. **_hash** es un valor único generado por Stripe para tu webhook específico. Es único para tu aplicación.

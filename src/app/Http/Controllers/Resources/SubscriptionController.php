@@ -15,21 +15,30 @@ class SubscriptionController extends Controller
      */
     public function show(Request $request): Response|RedirectResponse
     {
+        $user = $request->user();
+
         $subscribed = $request->user()->subscribed('default');
 
-        if(!$subscribed) {
+        if (!$subscribed) {
             return redirect()->route('plans');
         }
 
+        $currentPlan = $user->subscribedToPrice(config('services.stripe.price_ai_yearly'), 'default') ? 'yearly' : 'monthly';
+
         return Inertia::render('Subscriptions/Manage', [
-            'subscribed' => $subscribed
+            'subscription' => [
+                'plan' => $currentPlan,
+                'price' => $currentPlan === 'yearly'
+                    ? (int) config('services.stripe.price_view_yearly')
+                    : (int) config('services.stripe.price_view_monthly')
+            ]
         ]);
     }
 
     /**
      * Show the form for swap monthly or yearly plans for the specified resource.
      */
-    public function swap(Request $request,string $plan)
+    public function swap(Request $request, string $plan)
     {
         //
     }

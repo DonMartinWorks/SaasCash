@@ -1,7 +1,23 @@
-import {Head} from '@inertiajs/react'
+import SubscriptionStatus from '@/Components/subscriptions/SubscriptionStatus';
+import { Subscription } from "@/types/subscription"
+import { Head } from '@inertiajs/react'
 
-export default function Manage() {
+type Props = {
+    subscription: Subscription
+}
+
+const statusColors = {
+    green: 'bg-green-50 text-green-600 border-green-200',
+    yellow: 'bg-yellow-50 text-yellow-600 border-yellow-200',
+    orange: 'bg-orange-50 text-orange-600 border-orange-200',
+    red: 'bg-red-50 text-red-600 border-red-200',
+    gray: 'bg-gray-50 text-gray-700 border-gray-200',
+};
+
+export default function Manage({ subscription }: Props) {
     const title = 'Administra tu subscripción';
+
+    const isYearly = subscription.plan === 'yearly'
 
     return (
         <>
@@ -13,6 +29,8 @@ export default function Manage() {
                 <p className="text-gray-500 mb-8 text-lg">
                     Cambia tu Plan, Cancela o Reactiva tu subscripción cuando quieras.
                 </p>
+
+                <SubscriptionStatus isYearly={isYearly} price={subscription.price} />
             </main>
         </>
     )
