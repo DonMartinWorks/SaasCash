@@ -30,7 +30,12 @@ export default function Manage({ subscription }: Props) {
                     Cambia tu Plan, Cancela o Reactiva tu subscripción cuando quieras.
                 </p>
 
-                <SubscriptionStatus isYearly={isYearly} price={subscription.price} />
+                <SubscriptionStatus
+                    isYearly={isYearly}
+                    color={statusColors[subscription.status_label.color]}
+                    status_label={subscription.status_label}
+                    price={subscription.price}
+                />
             </main>
         </>
     )
