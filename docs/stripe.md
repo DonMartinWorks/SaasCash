@@ -62,6 +62,10 @@ STRIPE_PRICE_AI_YEARLY=price_ID_precio_blahblah
 
 `Stripe Price at AI Yearly` Identificador del precio o plan anual configurado en Stripe para la suscripción de IA.
 
+`Vite Stripe Price at AI Monthly` Identificador de vite para el precio o plan mensual configurado en Stripe para la suscripción de IA.
+
+`Vite Stripe Price at AI Yearly` Identificador de vite para el precio o plan anual configurado en Stripe para la suscripción de IA.
+
 `Stripe Webhook URL` URL del webhook de Stripe para recibir notificaciones de eventos.
 
 ---

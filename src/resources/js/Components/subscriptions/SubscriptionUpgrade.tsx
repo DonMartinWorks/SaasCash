@@ -1,4 +1,11 @@
 export default function SubscriptionUpgrade() {
+    const monthlyPrice = Number(import.meta.env.VITE_STRIPE_PRICE_VIEW_MONTHLY ?? 5000);
+    const yearlyPrice = Number(import.meta.env.VITE_STRIPE_PRICE_VIEW_YEARLY ?? 48000);
+
+    const yearlyAtMonthlyRate = monthlyPrice * 12;
+    const annualSavings = yearlyAtMonthlyRate - yearlyPrice;
+
+    const format = (amount: number) => amount.toLocaleString('es-CL');
 
     return (
         <div className="rounded-xl bg-purple-950 p-6 mb-6">
@@ -8,8 +15,8 @@ export default function SubscriptionUpgrade() {
                         Upgrade a Anual y ahorra
                     </h3>
                     <p className="text-white mb-4">
-                        Paga $990 al año en lugar de $1,188 ($99 × 12).
-                        <strong> Te ahorras $198 al año</strong> — el equivalente a 2 meses gratis.
+                        Paga ${format(yearlyPrice)} al año en lugar de ${format(yearlyAtMonthlyRate)} (${format(monthlyPrice)} × 12).
+                        <strong> Te ahorras ${format(annualSavings)} al año</strong> — el equivalente a 2 meses gratis.
                     </p>
                     <button
                         className="bg-amber-500 hover:bg-amber-400 text-white font-bold py-3 px-6 rounded-lg disabled:opacity-50 cursor-pointer"
@@ -22,5 +29,5 @@ export default function SubscriptionUpgrade() {
                 </div>
             </div>
         </div>
-    )
+    );
 }
