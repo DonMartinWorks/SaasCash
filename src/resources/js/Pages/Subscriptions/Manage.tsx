@@ -1,4 +1,6 @@
+import SubscriptionDowngrade from '@/Components/subscriptions/SubscriptionDowngrade';
 import SubscriptionStatus from '@/Components/subscriptions/SubscriptionStatus';
+import SubscriptionUpgrade from '@/Components/subscriptions/SubscriptionUpgrade';
 import { Subscription } from "@/types/subscription"
 import { Head } from '@inertiajs/react'
 
@@ -36,6 +38,19 @@ export default function Manage({ subscription }: Props) {
                     status_label={subscription.status_label}
                     price={subscription.price}
                 />
+
+                {subscription.on_grace_period ? (
+                    <p>Subscripción Cancelada!</p>
+                ) : (
+                    <>
+                        {!isYearly && <SubscriptionUpgrade />}
+
+                        {isYearly && <SubscriptionDowngrade
+                            next_billing_date={subscription.next_billing_date}
+                            ends_at={subscription.ends_at}
+                        />}
+                    </>
+                )}
             </main>
         </>
     )

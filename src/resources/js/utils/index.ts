@@ -1,4 +1,6 @@
-export function formatDate(date: string): string {
+export function formatDate(date: string | null): string | null {
+    if (!date) return
+
     return new Intl.DateTimeFormat('es-CL', {
         day: 'numeric',
         month: 'long',

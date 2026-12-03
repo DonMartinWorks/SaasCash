@@ -35,7 +35,10 @@ class SubscriptionController extends Controller
                 'price' => $currentPlan === 'yearly'
                     ? (int) config('services.stripe.price_view_yearly')
                     : (int) config('services.stripe.price_view_monthly'),
-                'status_label' => $this->buildStatusLabel($subscription, $nextBillingDate)
+                'status_label' => $this->buildStatusLabel($subscription, $nextBillingDate),
+                'on_grace_period' => $subscription->onGracePeriod(),
+                'next_billing_date' => $nextBillingDate,
+                'ends_at' => $subscription->ends_at?->toIso8601String()
             ]
         ]);
     }
