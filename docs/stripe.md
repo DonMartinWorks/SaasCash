@@ -1,7 +1,5 @@
 # Cashier + Stripe
 
-TODO: Explicación del proyecto.
-
 [← Volver al README Principal](../README.md)
 
 ---

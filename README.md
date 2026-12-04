@@ -1,6 +1,12 @@
 # CashTackr
 
-TODO: Explicación del proyecto.
+> Esta aplicación es una app que permite a los usuarios registrarse, iniciar sesión y acceder a contenido premium mediante suscripciones de pago. Está construida con Laravel, Docker y Stripe para la gestión de pagos.
+
+- **El sistema es un sistema SaaS para la gestión de suscripciones. El plan puede ser mensual o anual, El usuario puede cancelar en cualquier momento. Además, el sistema permite gestionar múltiples usuarios y suscripciones simultáneamente.**
+
+- **Cuando el usuario, paga sus suscripciones, se activan automáticamente y el sistema les permite acceder al contenido premium. como el uso de inteligencia artificial para preguntar el estado, la creación de nuevo presupuesto o gastos.**
+
+- El usuario al estar registrado puede crear presupuestos, gastos y ver reportes de sus finanzas personales. Incluye un panel de administración para gestionar usuarios, suscripciones.
 
 ---
 
