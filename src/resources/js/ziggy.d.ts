@@ -111,6 +111,15 @@ declare module 'ziggy-js' {
     "billing.success": [],
     "billing.cancel": [],
     "plans": [],
+    "subscription.manage": [],
+    "subscription.swap": [
+        {
+            "name": "plan",
+            "required": true
+        }
+    ],
+    "subscription.cancel": [],
+    "subscription.resume": [],
     "storage.local": [
         {
             "name": "path",

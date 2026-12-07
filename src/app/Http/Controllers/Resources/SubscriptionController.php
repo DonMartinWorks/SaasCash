@@ -48,7 +48,7 @@ class SubscriptionController extends Controller
      */
     public function swap(Request $request, string $plan)
     {
-        //
+        dd('swap method');
     }
 
     /**
