@@ -46,6 +46,10 @@ export default function SubscriptionUpgrade() {
                     <p className="text-xs text-fuchsia-300 mt-4 text-center">
                         Solo pagas la diferencia proporcional al tiempo que te queda del mes actual.
                     </p>
+
+                    <p className="text-xs text-fuchsia-300 mt-1 text-center">
+                        El pago se realizará a tu tarjeta de crédito o debito utilizada
+                    </p>
                 </div>
             </div>
         </div>

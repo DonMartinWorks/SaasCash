@@ -2,7 +2,9 @@ import SubscriptionDowngrade from '@/Components/subscriptions/SubscriptionDowngr
 import SubscriptionStatus from '@/Components/subscriptions/SubscriptionStatus';
 import SubscriptionUpgrade from '@/Components/subscriptions/SubscriptionUpgrade';
 import { Subscription } from "@/types/subscription"
-import { Head } from '@inertiajs/react'
+import { Head, usePage } from "@inertiajs/react"
+import { toast, ToastContainer } from 'react-toastify';
+import { useState, useEffect } from 'react'
 
 type Props = {
     subscription: Subscription
@@ -17,9 +19,19 @@ const statusColors = {
 };
 
 export default function Manage({ subscription }: Props) {
+    const { flash } = usePage().props
     const title = 'Administra tu subscripción';
-
     const isYearly = subscription.plan === 'yearly'
+
+    useEffect(() => {
+        if (flash.success) {
+            toast.success(flash.success)
+        }
+        if (flash.error) {
+            toast.error(flash.error)
+        }
+    }, [flash])
+
 
     return (
         <>
@@ -52,6 +64,8 @@ export default function Manage({ subscription }: Props) {
                     </>
                 )}
             </main>
+
+            <ToastContainer />
         </>
     )
 }
