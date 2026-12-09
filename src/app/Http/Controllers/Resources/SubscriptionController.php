@@ -46,7 +46,7 @@ class SubscriptionController extends Controller
     /**
      * Show the form for swap monthly or yearly plans for the specified resource.
      */
-    public function swap(Request $request, string $plan)
+    public function swap(Request $request, string $plan): RedirectResponse
     {
         $prices = [
             'monthly' => config('services.stripe.price_ai_monthly'),
