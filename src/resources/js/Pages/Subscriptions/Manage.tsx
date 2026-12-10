@@ -5,6 +5,7 @@ import { Subscription } from "@/types/subscription"
 import { Head, usePage } from "@inertiajs/react"
 import { toast, ToastContainer } from 'react-toastify';
 import { useState, useEffect } from 'react'
+import SubscriptionCancellation from '@/Components/subscriptions/SubscriptionCancelation';
 
 type Props = {
     subscription: Subscription
@@ -52,7 +53,7 @@ export default function Manage({ subscription }: Props) {
                 />
 
                 {subscription.on_grace_period ? (
-                    <p>Subscripción Cancelada!</p>
+                    <p className='text-xl text-center font-extrabold underline underline-offset-2'>Subscripción Cancelada!</p>
                 ) : (
                     <>
                         {!isYearly && <SubscriptionUpgrade />}
@@ -61,6 +62,10 @@ export default function Manage({ subscription }: Props) {
                             next_billing_date={subscription.next_billing_date}
                             ends_at={subscription.ends_at}
                         />}
+
+                        <SubscriptionCancellation
+                            next_billing_date={subscription.next_billing_date}
+                        />
                     </>
                 )}
             </main>

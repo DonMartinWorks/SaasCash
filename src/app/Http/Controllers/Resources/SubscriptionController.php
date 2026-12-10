@@ -83,15 +83,17 @@ class SubscriptionController extends Controller
     /**
      * Cancel the specified resource in storage.
      */
-    public function cancel(Request $request, string $plan)
+    public function cancel(Request $request): RedirectResponse
     {
-        //
+        $request->user()->subscription('default')->cancel();
+
+        return back()->with('success', 'Tu susccripción ha sido cancelada, mantendrás el acceso hasta el final del periodo pagado.');
     }
 
     /**
      * Resume the specified resource from storage.
      */
-    public function resume(Request $request, string $plan)
+    public function resume(Request $request)
     {
         //
     }
@@ -149,7 +151,7 @@ class SubscriptionController extends Controller
         if ($subscription->ended()) {
             return [
                 'text' => 'Suscripción terminada',
-                'description' => 'Terminó el',
+                'description' => 'Terminó el: ',
                 'date' => $subscription->ends_at?->toIso8601String(),
                 'color' => 'gray',
             ];
@@ -158,7 +160,7 @@ class SubscriptionController extends Controller
         if ($subscription->onGracePeriod()) {
             return [
                 'text' => 'Cancelada',
-                'description' => 'Acceso hasta',
+                'description' => 'Acceso hasta: ',
                 'date' => $subscription->ends_at?->toIso8601String(),
                 'color' => 'orange',
             ];
@@ -168,7 +170,7 @@ class SubscriptionController extends Controller
             if ($this->latestInvoiceIsPaid($subscription)) {
                 return [
                     'text' => 'Suscripción Activa',
-                    'description' => 'Tu próximo cobro será el ',
+                    'description' => 'Tu próximo cobro será el: ',
                     'color' => 'green',
                     'date' => $nextBillingDate,
                 ];
