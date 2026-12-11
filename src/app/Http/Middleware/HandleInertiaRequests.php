@@ -49,8 +49,8 @@ class HandleInertiaRequests extends Middleware
             ],
             'user' => [
                 'user' => [
-                    'name' => $user->name,
-                    'email' => $user->email
+                    'name' => $user->name ?? '',
+                    'email' => $user->email ?? ''
                 ],
                 'subscribed' => $subscribed,
                 'plan' => $subscribed ? ($user->subscribedToPrice(config('services.stripe.price_ai_yearly'), 'default')
