@@ -48,7 +48,10 @@ class HandleInertiaRequests extends Middleware
                 'status' => fn() => $request->session()->get('status')
             ],
             'user' => [
-                'user' => $user,
+                'user' => [
+                    'name' => $user->name,
+                    'email' => $user->email
+                ],
                 'subscribed' => $subscribed,
                 'plan' => $subscribed ? ($user->subscribedToPrice(config('services.stripe.price_ai_yearly'), 'default')
                     ? 'yearly'

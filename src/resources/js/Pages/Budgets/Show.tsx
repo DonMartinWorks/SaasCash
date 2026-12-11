@@ -4,15 +4,14 @@ import { useExpenseModalStore } from "@/stores/expense-modal-store"
 import { Budget } from "@/types/budget"
 import { Category } from "@/types/category"
 import { useState, useEffect } from 'react'
-import { Head, Link, usePage } from "@inertiajs/react"
-import { toast, ToastContainer } from 'react-toastify'
-import { SharedProps } from '@/types.d'
+import { usePage } from "@inertiajs/react"
 import { formatDate } from "@/utils"
 import ProgressBar from "@/Components/ProgressBar"
 import ExpenseDropdown from "@/Components/ExpenseDropdown"
 import DeleteExpenseModal from "@/Components/DeleteExpenseModal"
 import CashTrackrAgent from "@/Components/CashTrackrAgent"
 import PricingTable from "@/Components/PricingTable"
+import AppLayout from "@/Layouts/AppLayout"
 
 type Props = {
     budget: Budget,
@@ -25,13 +24,7 @@ type Props = {
 }
 
 export default function Show({ budget, categories, spent }: Props) {
-    const { flash, user, prices } = usePage().props
-
-    useEffect(() => {
-        if (flash.success || flash.info || flash.status) {
-            toast.success(flash.success)
-        }
-    }, [flash])
+    const { user, prices } = usePage().props
 
     const openCreateModal = useExpenseModalStore((state) => state.openCreateModal)
 
@@ -55,9 +48,7 @@ export default function Show({ budget, categories, spent }: Props) {
     }, [budget, categories])
 
     return (
-        <>
-            <Head title={`Presupuesto: ${budget.name}`} />
-
+        <AppLayout title={`Presupuesto: ${budget.name}`}>
             <section className="sm:flex sm:items-center mt-10">
                 <div className="sm:flex-auto">
                     <h1 className="font-bold text-4xl">Presupuesto: {budget.name}</h1>
@@ -154,7 +145,6 @@ export default function Show({ budget, categories, spent }: Props) {
 
             <ExpenseModal />
             <DeleteExpenseModal />
-            <ToastContainer />
-        </>
+        </AppLayout>
     )
 }

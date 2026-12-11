@@ -1,12 +1,10 @@
 import SubscriptionDowngrade from '@/Components/subscriptions/SubscriptionDowngrade';
 import SubscriptionStatus from '@/Components/subscriptions/SubscriptionStatus';
 import SubscriptionUpgrade from '@/Components/subscriptions/SubscriptionUpgrade';
-import { Subscription } from "@/types/subscription"
-import { Head, usePage } from "@inertiajs/react"
-import { toast, ToastContainer } from 'react-toastify';
-import { useState, useEffect } from 'react'
+import { Subscription } from "@/types/subscription";
 import SubscriptionCancellation from '@/Components/subscriptions/SubscriptionCancelation';
 import SubscriptionResume from '@/Components/subscriptions/SubscriptionResume';
+import AppLayout from '@/Layouts/AppLayout';
 
 type Props = {
     subscription: Subscription
@@ -21,24 +19,11 @@ const statusColors = {
 };
 
 export default function Manage({ subscription }: Props) {
-    const { flash } = usePage().props
     const title = 'Administra tu subscripción';
     const isYearly = subscription.plan === 'yearly'
 
-    useEffect(() => {
-        if (flash.success) {
-            toast.success(flash.success)
-        }
-        if (flash.error) {
-            toast.error(flash.error)
-        }
-    }, [flash])
-
-
     return (
-        <>
-            <Head title={title} />
-
+        <AppLayout title={title}>
             <main className="max-w-3xl mx-auto py-12 px-4">
                 <h1 className="text-3xl font-black mb-2">{title}</h1>
 
@@ -70,8 +55,6 @@ export default function Manage({ subscription }: Props) {
                     </>
                 )}
             </main>
-
-            <ToastContainer />
-        </>
+        </AppLayout>
     )
 }
