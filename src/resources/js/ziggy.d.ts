@@ -71,6 +71,10 @@ declare module 'ziggy-js' {
             "binding": "id"
         }
     ],
+    "settings.profile": [],
+    "settings.profile.update": [],
+    "settings.password": [],
+    "settings.password.update": [],
     "expenses.store": [
         {
             "name": "budget",
@@ -110,6 +114,7 @@ declare module 'ziggy-js' {
     ],
     "billing.success": [],
     "billing.cancel": [],
+    "billing": [],
     "plans": [],
     "subscription.manage": [],
     "subscription.swap": [
