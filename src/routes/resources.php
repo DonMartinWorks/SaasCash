@@ -4,6 +4,8 @@ use App\Http\Controllers\Resources\ExpenseController;
 use App\Http\Controllers\Resources\BudgetController;
 use App\Http\Controllers\Resources\SubscriptionCheckoutController;
 use App\Http\Controllers\Resources\SubscriptionController;
+use App\Http\Controllers\User\UpdatePasswordController;
+use App\Http\Controllers\User\UpdateProfileController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
@@ -18,6 +20,14 @@ Route::prefix('/dashboard')->group(function () {
         Route::get('/{budget}/edit', [BudgetController::class, 'edit'])->name('edit');
         Route::put('/{budget}', [BudgetController::class, 'update'])->name('update');
         Route::delete('/{budget}', [BudgetController::class, 'destroy'])->name('destroy');
+    });
+
+    // User
+    Route::prefix('/settings')->name('settings.')->group(function () {
+        Route::get('/profile', [UpdateProfileController::class, 'edit'])->name('profile');
+        Route::put('/profile', [UpdateProfileController::class, 'update'])->name('profile.update');
+        Route::get('/password', [UpdatePasswordController::class, 'edit'])->name('password');
+        Route::put('/password', [UpdatePasswordController::class, 'update'])->name('password.update');
     });
 
     // Expenses

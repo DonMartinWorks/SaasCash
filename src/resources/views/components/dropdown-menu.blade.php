@@ -17,8 +17,10 @@
             </a>
             @endif
 
-            <a href=""
+            @if (Route::has('settings.profile'))
+            <a href="{{ Route('settings.profile') }}"
                 class="block px-4 py-2 text-sm text-gray-700 focus:bg-gray-100 focus:text-gray-900 focus:outline-hidden">Ajustes</a>
+            @endif
 
             @if (Route::has('subscription.manage') && auth()->user()->subscribed())
             <a href="{{ Route('subscription.manage') }}"
@@ -27,9 +29,11 @@
             </a>
             @endif
 
-            <a href=""
+            @if (Route::has('settings.password'))
+            <a href="{{ Route('settings.password') }}"
                 class="block px-4 py-2 text-sm text-gray-700 focus:bg-gray-100 focus:text-gray-900 focus:outline-hidden">Cambiar
                 Password</a>
+            @endif
 
             @if (Route::has('logout'))
             <form action="{{ route('logout') }}" method="POST">
