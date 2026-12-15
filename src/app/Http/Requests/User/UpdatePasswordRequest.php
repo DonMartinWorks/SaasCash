@@ -19,6 +19,11 @@ class UpdatePasswordRequest extends FormRequest
             'password.required' => 'La Nueva Contraseña no puede ir vacia',
             'password.min' => 'La Contraseña debe tener al menos :min caracteres.',
             'password.confirmed' => 'Las Nuevas Contraseñas no coinciden.',
+            'password.letters' => 'La Nueva Contraseña debe contener al menos una letra.',
+            'password.mixed' => 'La Nueva Contraseña debe contener al menos una mayúscula y una minúscula.',
+            'password.numbers' => 'La Nueva Contraseña debe contener al menos un número.',
+            'password.symbols' => 'La Nueva Contraseña debe contener al menos un símbolo.',
+            'password.uncompromised' => 'La Nueva Contraseña ha aparecido en una filtración de datos. Por favor, elige otra diferente.',
         ];
     }
 

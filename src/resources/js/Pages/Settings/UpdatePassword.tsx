@@ -1,5 +1,6 @@
+import InputError from "@/Components/InputError";
 import AppLayout from "@/Layouts/AppLayout";
-import { useForm } from "@inertiajs/react";
+import { useForm, usePage } from "@inertiajs/react";
 import { route } from "ziggy-js";
 
 export default function UpdatePassword() {
@@ -45,6 +46,8 @@ export default function UpdatePassword() {
                         value={data.current_password}
                         onChange={e => setData('current_password', e.target.value)}
                     />
+
+                    {errors.current_password && <InputError>{errors.current_password}</InputError>}
                 </div>
 
                 <div className="flex flex-col gap-2">
@@ -58,6 +61,8 @@ export default function UpdatePassword() {
                         value={data.password}
                         onChange={e => setData('password', e.target.value)}
                     />
+
+                    {errors.password && <InputError>{errors.password}</InputError>}
                 </div>
 
 
@@ -74,6 +79,8 @@ export default function UpdatePassword() {
                         value={data.password_confirmation}
                         onChange={e => setData('password_confirmation', e.target.value)}
                     />
+
+                    {errors.password_confirmation && <InputError>{errors.password_confirmation}</InputError>}
                 </div>
 
                 <input type="submit" value='Cambiar Contraseña'
