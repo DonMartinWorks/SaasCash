@@ -19,13 +19,26 @@ class User extends Authenticatable implements MustVerifyEmail
     /** @use HasFactory<UserFactory> */
     use HasFactory, Notifiable, Billable;
 
-    public function sendEmailVerificationNotification()
+    /**
+     * Send the email verification notification.
+     *
+     */
+    public function sendEmailVerificationNotification(): void
     {
         $this->notify(new \App\Notifications\VerifyEmail());
     }
 
-    public function sendPasswordResetNotification($token)
+    /**
+     * Send the password reset notification.
+     *
+     * @param  string  $token
+     */
+    public function sendPasswordResetNotification($token): void
     {
+        if (!is_string($token)) {
+            throw new \InvalidArgumentException('El token de restablecimiento debe ser un string.');
+        }
+
         $this->notify(new \App\Notifications\ForgotPasswordEmail($token));
     }
 

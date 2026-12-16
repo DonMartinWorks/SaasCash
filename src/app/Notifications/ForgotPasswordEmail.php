@@ -14,7 +14,7 @@ class ForgotPasswordEmail extends Notification
     /**
      * Create a new notification instance.
      */
-    public function __construct(protected string $token) {}
+    public function __construct(protected readonly string $token) {}
 
     /**
      * Get the notification's delivery channels.
