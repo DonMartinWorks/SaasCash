@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Auth;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Auth\ForgotPasswordRequest;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Password;
 use Illuminate\View\View;
 
 class ForgotPasswordController extends Controller
@@ -22,6 +23,10 @@ class ForgotPasswordController extends Controller
      */
     public function store(ForgotPasswordRequest $request)
     {
-        dd('store: '.$request->email);
+        Password::sendResetLink(
+            $request->only('email')
+        );
+
+        return back()->with('status', 'Se ha enviado un enlace de restablecimiento de contraseña a su correo electrónico.');
     }
 }
