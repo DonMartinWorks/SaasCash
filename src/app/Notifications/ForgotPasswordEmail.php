@@ -31,7 +31,7 @@ class ForgotPasswordEmail extends Notification
      */
     public function toMail(object $notifiable): MailMessage
     {
-        $url = route('password.email', ['token' => $this->token, 'email' => $notifiable->getEmailForPasswordReset()]);
+        $url = route('password.reset', ['token' => $this->token, 'email' => $notifiable->getEmailForPasswordReset()]);
 
         return (new MailMessage)
             ->subject('Restablecer contraseña')

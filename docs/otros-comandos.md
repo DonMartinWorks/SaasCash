@@ -64,6 +64,12 @@ _Códigos genéricos que podrían ser útiles._
   docker compose exec app php artisan o:c
 ```
 
+### _Revisar el listado de rutas_
+
+```cmd
+  docker compose exec app php artisan r:l
+```
+
 ### _Crear o reiniciar la cache de rutas_
 
 ```cmd
