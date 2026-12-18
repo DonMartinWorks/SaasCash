@@ -26,8 +26,7 @@ class ResetPasswordController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    // public function store(ResetPasswordRequest $request): RedirectResponse
-    public function store(ResetPasswordRequest $request)
+    public function store(ResetPasswordRequest $request): RedirectResponse
     {
         $data = $request->validated();
 
