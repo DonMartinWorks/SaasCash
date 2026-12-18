@@ -6,6 +6,8 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Auth\ResetPasswordRequest;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Password;
 use Illuminate\View\View;
 
 class ResetPasswordController extends Controller
@@ -27,8 +29,21 @@ class ResetPasswordController extends Controller
     // public function store(ResetPasswordRequest $request): RedirectResponse
     public function store(ResetPasswordRequest $request)
     {
-        dd($request->all());
+        $data = $request->validated();
 
-        // return back()->with('status', 'Se ha enviado un enlace de restablecimiento de contraseña a su correo electrónico.');
+        $status = Password::reset(
+            $data,
+            function ($user, $password) {
+                $user->forceFill([
+                    'password' => Hash::make($password)
+                ])->save();
+            }
+        );
+
+        if ($status === Password::PASSWORD_RESET) {
+            return redirect()->route('login')->with('status', 'Su contraseña ha sido restablecida correctamente.');
+        }
+
+        return back()->withErrors(['token' => 'El token de restablecimiento de contraseña es inválido o ha expirado.']);
     }
 }
