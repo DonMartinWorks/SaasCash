@@ -10,7 +10,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 
-Route::prefix('/dashboard')->group(function () {
+Route::prefix('/dashboard')->middleware(['auth', 'verified'])->group(function () {
     Route::get('/', [BudgetController::class, 'index'])->name('dashboard');
 
     Route::prefix('/budgets')->name('budgets.')->group(function () {
