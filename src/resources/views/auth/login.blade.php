@@ -65,4 +65,6 @@ Iniciar Sesión
     <!-- Submit Button -->
     <input type="submit" value="Iniciar Sesión" class="btn-primary" tabindex="5" />
 </form>
+
+<x-auth-links />
 @endsection

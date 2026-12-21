@@ -45,4 +45,6 @@ Registrarme
     <!-- Submit Button -->
     <input type="submit" value="Registrarme" class="btn-primary" tabindex="5" />
 </form>
+
+<x-auth-links />
 @endsection

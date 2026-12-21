@@ -23,4 +23,6 @@ Olvide mi Password
     <input type="submit" value='Enviar Instrucciones'
         class="bg-purple-950 hover:bg-purple-800 w-full p-3 rounded-lg text-white font-bold  text-xl cursor-pointer" />
 </form>
+
+<x-auth-links />
 @endsection

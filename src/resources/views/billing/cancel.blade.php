@@ -22,5 +22,5 @@ Error al Pagar
 </div>
 
 <p class="mt-2 text-xl text-gray-500">Hubo un error, vuelve a intentarlo. <a class="text-amber-500"
-        href={{route('dashboard')}}>Volver a Presupuestos</a></p>
+        href={{ route('dashboard') }}>Volver a Presupuestos</a></p>
 @endsection

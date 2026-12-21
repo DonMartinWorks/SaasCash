@@ -25,7 +25,7 @@
                     </p>
                     <div>
                         <a href="{{ route('register')}} "
-                            class=" px-10 py-3 bg-amber-500 hover:bg-amber-600 text-white  transition-colors text-lg font-bold uppercase">
+                            class="px-10 py-3 bg-amber-500 hover:bg-amber-600 text-white hover:text-gray-700 transition-colors text-lg font-bold uppercase">
                             Obtener Cuenta Gratis
                         </a>
                     </div>
@@ -103,11 +103,13 @@
             </div>
         </div>
     </section>
+
     <svg class="w-full h-24 block -mb-px" viewBox="0 0 900 40.5" preserveAspectRatio="none"
         xmlns="http://www.w3.org/2000/svg">
         <path fill="oklch(29.1% 0.149 302.717)"
             d="M0,24l21.5,1c21.5,1,64.5,3,107.3,4.2,42.9,1.1,85.5,1.5,128.4,1,42.8-.5,85.8-1.9,128.6-1.7,42.9.2,85.5,1.8,128.4.5,42.8-1.3,85.8-5.7,128.6-7.7,42.9-2,85.5-1.6,128.4.4,42.8,2,85.8,5.6,107.3,7.5l21.5,1.8V0H0v24Z" />
     </svg>
+
     <main class="bg-violet-50 pt-40 pb-20 -mt-20 ">
         <div class="mx-auto max-w-7xl">
             <div class="space-y-2">
@@ -184,7 +186,8 @@
         </div>
         </div>
     </main>
-    <footer class="py-10 bg-purple-950">
-      <p class="text-center text-amber-500 text-xl">Todos los derechos reservados  {{ date('Y') }} &copy;</p>
+
+    <footer class="py-10 bg-purple-950 border-t border-amber-500">
+      <p class="text-center text-white underline underline-offset-4 decoration-amber-500 text-xl">Todos los derechos reservados  {{ date('Y') }} &copy;</p>
     </footer>
 @endsection

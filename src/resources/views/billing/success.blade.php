@@ -23,5 +23,5 @@ Pago Exitoso
 
 <h1 class="font-bold text-4xl mt-5">Ahora eres PRO</h1>
 <p class="mt-2 text-xl text-gray-500">Tu cuenta ya es PRO, explora todos los beneficios en tus <a class="text-amber-500"
-        href={{route('dashboard')}}>Presupuestos</a></p>
+        href={{ route('dashboard') }}>Presupuestos</a></p>
 @endsection
