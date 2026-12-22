@@ -197,7 +197,7 @@ STRIPE_PRICE_AI_YEARLY=
 
 ```
 
-- 💵 [Stripe + Cashier - Click aquí para ver la documentación](docs/stripe.md)
+- 💵 [Stripe + Cashier - Click aquí para ver la documentación](../docs/stripe.md)
 
 #### `PostgreSQL`
 
