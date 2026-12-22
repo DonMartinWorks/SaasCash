@@ -8,6 +8,8 @@
 
 ### `.env` (en la ruta base)
 
+_Este archivo contiene las variables de entorno principales para la configuración del entorno de desarrollo de Docker._
+
 ```.env
 APP_NAME=Laravel
 APP_ENV=local
@@ -88,6 +90,18 @@ MAIL_FROM_NAME="${APP_NAME}"
 FILESYSTEM_DISK=local
 VITE_APP_NAME="${APP_NAME}"
 ```
+
+| Bloque                       | Variables clave                                                                                                                    | Qué controla                                                                    |
+| :--------------------------- | :--------------------------------------------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------ |
+| **App y entorno**            | APP_NAME, APP_ENV, APP_KEY, APP_DEBUG, APP_URL, APP_PORT, APP_DOMAIN                                                               | Identidad de Laravel, modo de depuración, clave de cifrado y URL/puerto local.  |
+| **Frontend / Vite**          | VITE_PORT, VITE_APP_NAME                                                                                                           | Puerto del servidor de desarrollo de Vite y nombre expuesto al bundle.          |
+| **Tags de imágenes**         | \*\_IMAGE_TAG, STRIPE_CLI_IMAGE_TAG                                                                                                | Versión/etiqueta de cada imagen Docker (en el README, valores de referencia).   |
+| **Contenedores y versiones** | CONTAINER*PREFIX, CONTAINER*\*\_NAME, PHP_VERSION, NGINX_VERSION, NODE_VERSION, PGADMIN_VERSION, MAILPIT_VERSION, POSTGRES_VERSION | Nombres de servicios en Compose y versiones base de cada runtime o herramienta. |
+| **Base de datos**            | DB_CONNECTION, DB_HOST, DB_PORT, DB_DATABASE, DB_USERNAME, DB_PASSWORD, DB_USER_PASSWORD, DB_ROOT_PASSWORD, DB_PORT_FORWARD        | Conexión a PostgreSQL, credenciales de ejemplo y puertos internos/expuestos.    |
+| **Caché, sesión y colas**    | CACHE_STORE, SESSION_DRIVER, SESSION_LIFETIME, QUEUE_CONNECTION                                                                    | Dónde se guardan caché, sesiones y trabajos en segundo plano.                   |
+| **Redis**                    | REDIS_CLIENT, REDIS_HOST, REDIS_PASSWORD, REDIS_PORT                                                                               | Cliente y acceso a Redis para caché/colas.                                      |
+| **Correo (Mailpit)**         | MAIL*MAILER, MAIL_HOST, MAIL_PORT, MAIL_USERNAME, MAIL_PASSWORD, MAIL_ENCRYPTION, MAIL_FROM*\*                                     | Captura local de correos salientes sin enviarlos al exterior.                   |
+| **Pagos y archivos**         | STRIPE_SECRET, STRIPE_WEBHOOK_URL, FILESYSTEM_DISK                                                                                 | Pruebas de Stripe (webhook interno en Docker) y disco de almacenamiento local.  |
 
 ### 📄 Archivo: Configuración para `src/.env` de Laravel
 
@@ -182,6 +196,8 @@ STRIPE_PRICE_AI_MONTHLY=
 STRIPE_PRICE_AI_YEARLY=
 
 ```
+
+- 💵 [Stripe + Cashier - Click aquí para ver la documentación](docs/stripe.md)
 
 #### `PostgreSQL`
 
